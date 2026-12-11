@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AttendEase – Smart Attendance Monitoring System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <!-- Ambient Animated Educational Backdrop -->
+  <div id="ambient-backdrop" class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow glow-pink"></div>
+    <div class="ambient-glow glow-violet"></div>
+    <div class="ambient-glow glow-lavender"></div>
+
+    <!-- Multidirectional Rotating Dotted Rings & Orbiting Icons -->
+    <div class="orbit-stage orbit-stage-tr">
+      <svg class="dotted-ring ring-cw-slow" viewBox="0 0 320 320">
+        <circle cx="160" cy="160" r="146" class="ring-stroke ring-violet" stroke-dasharray="3 11" />
+        <circle cx="160" cy="160" r="118" class="ring-stroke ring-pink" stroke-dasharray="8 14" />
+      </svg>
+      <svg class="dotted-ring ring-ccw-mid" viewBox="0 0 320 320">
+        <circle cx="160" cy="160" r="90" class="ring-stroke ring-lavender" stroke-dasharray="2 9" />
+      </svg>
+      <div class="orbit-track orbit-cw" style="--orbit-size: 270px; --orbit-duration: 28s;">
+        <span class="orbit-node" data-icon="cap"></span>
+      </div>
+      <div class="orbit-track orbit-ccw" style="--orbit-size: 210px; --orbit-duration: 22s;">
+        <span class="orbit-node" data-icon="book"></span>
+      </div>
+      <div class="orbit-track orbit-cw" style="--orbit-size: 150px; --orbit-duration: 18s;">
+        <span class="orbit-node" data-icon="star"></span>
+      </div>
+    </div>
+
+    <div class="orbit-stage orbit-stage-bl">
+      <svg class="dotted-ring ring-ccw-slow" viewBox="0 0 280 280">
+        <circle cx="140" cy="140" r="126" class="ring-stroke ring-pink" stroke-dasharray="4 12" />
+        <circle cx="140" cy="140" r="96" class="ring-stroke ring-violet" stroke-dasharray="10 14" />
+      </svg>
+      <div class="orbit-track orbit-ccw" style="--orbit-size: 236px; --orbit-duration: 26s;">
+        <span class="orbit-node" data-icon="pencil"></span>
+      </div>
+      <div class="orbit-track orbit-cw" style="--orbit-size: 170px; --orbit-duration: 19s;">
+        <span class="orbit-node" data-icon="award"></span>
+      </div>
+    </div>
+
+    <!-- Floating Educational Symbols Layer (populated by animations.js) -->
+    <div id="floating-symbols" class="floating-symbols"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       FACULTY AUTHENTICATION VIEW
+       ========================================================= -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-topbar">
+      <div class="brand-lockup">
+        <div class="brand-emblem">
+          <svg class="emblem-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" stroke-dasharray="4 5" />
+          </svg>
+          <span class="emblem-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+        </div>
+        <div>
+          <span class="brand-name">AttendEase</span>
+          <span class="brand-tag">Smart Attendance Monitoring</span>
+        </div>
+      </div>
+
+      <button id="auth-theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle color theme">
+        <span class="theme-icon-sun" aria-hidden="true"></span>
+        <span class="theme-icon-moon" aria-hidden="true"></span>
+        <span class="theme-label">Dark Mode</span>
+      </button>
+    </div>
+
+    <div class="auth-grid">
+      <!-- Left Showcase Panel -->
+      <div class="auth-showcase card-glass">
+        <div class="showcase-orbit-wrapper" aria-hidden="true">
+          <svg class="dotted-ring ring-cw-slow" viewBox="0 0 260 260">
+            <circle cx="130" cy="130" r="118" class="ring-stroke ring-pink" stroke-dasharray="4 10" />
+          </svg>
+          <svg class="dotted-ring ring-ccw-mid" viewBox="0 0 260 260">
+            <circle cx="130" cy="130" r="92" class="ring-stroke ring-violet" stroke-dasharray="8 12" />
+          </svg>
+          <svg class="dotted-ring ring-cw-fast" viewBox="0 0 260 260">
+            <circle cx="130" cy="130" r="66" class="ring-stroke ring-lavender" stroke-dasharray="2 7" />
+          </svg>
+          <div class="orbit-track orbit-cw" style="--orbit-size: 224px; --orbit-duration: 20s;">
+            <span class="orbit-node orbit-node-solid" data-icon="book"></span>
+          </div>
+          <div class="orbit-track orbit-ccw" style="--orbit-size: 174px; --orbit-duration: 16s;">
+            <span class="orbit-node orbit-node-solid" data-icon="pencil"></span>
+          </div>
+          <div class="orbit-track orbit-cw" style="--orbit-size: 126px; --orbit-duration: 13s;">
+            <span class="orbit-node orbit-node-solid" data-icon="star"></span>
+          </div>
+          <div class="showcase-center-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+        </div>
+
+        <span class="pill-badge">Faculty Academic Portal</span>
+        <h1>Track attendance with clarity, precision &amp; calm.</h1>
+        <p class="showcase-subtitle">
+          Built for college faculty to record daily subject attendance, monitor 75% eligibility thresholds automatically, and export live PostgreSQL-backed reports.
+        </p>
+
+        <div class="showcase-highlights">
+          <div class="highlight-item">
+            <span class="highlight-dot dot-pink"></span>
+            <span>Real-time 75% threshold detection</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-dot dot-violet"></span>
+            <span>Subject-wise &amp; student-wise reports</span>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-dot dot-lavender"></span>
+            <span>Permanent PostgreSQL storage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Card -->
+      <div class="auth-card card-glass">
+        <div class="auth-tabs" role="tablist">
+          <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true">
+            Faculty Sign In
+          </button>
+          <button id="tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">
+            Create Account
+          </button>
+        </div>
+
+        <div id="first-time-hint" class="info-banner hidden">
+          No faculty accounts exist yet. Create your faculty account below to initialize your workspace.
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-header">
+            <h2>Welcome back, Professor</h2>
+            <p>Sign in with your faculty credentials to open the dashboard.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="login-email">Faculty Email</label>
+            <input id="login-email" name="email" type="email" placeholder="faculty@college.edu" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+
+          <div id="login-error" class="form-error hidden"></div>
+
+          <button id="login-submit" class="btn btn-primary btn-block" type="submit">
+            <span>Sign In to Dashboard</span>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden" novalidate>
+          <div class="form-header">
+            <h2>Register Faculty Account</h2>
+            <p>Set up your faculty profile stored securely in PostgreSQL.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" name="full_name" type="text" placeholder="Dr. Ananya Sharma" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input id="reg-email" name="email" type="email" placeholder="ananya@college.edu" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-dept">Department</label>
+              <input id="reg-dept" name="department" type="text" placeholder="Computer Science" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <input id="reg-password" name="password" type="password" placeholder="Create a strong password" required minlength="6" />
+          </div>
+
+          <div id="register-error" class="form-error hidden"></div>
+
+          <button id="register-submit" class="btn btn-primary btn-block" type="submit">
+            <span>Create Faculty Account</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL (AUTHENTICATED)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <div class="brand-emblem">
+            <svg class="emblem-ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="21" stroke-dasharray="4 5" />
+            </svg>
+            <span class="emblem-core">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </span>
+          </div>
+          <div>
+            <span class="brand-name">AttendEase</span>
+            <span class="brand-tag">Faculty Suite</span>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close navigation">
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon" data-nav-icon="dashboard"></span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="students" type="button">
+          <span class="nav-icon" data-nav-icon="students"></span>
+          <span>Students</span>
+        </button>
+        <button class="nav-item" data-view="subjects" type="button">
+          <span class="nav-icon" data-nav-icon="subjects"></span>
+          <span>Subjects</span>
+        </button>
+        <button class="nav-item" data-view="attendance" type="button">
+          <span class="nav-icon" data-nav-icon="attendance"></span>
+          <span>Mark Attendance</span>
+        </button>
+        <button class="nav-item" data-view="reports" type="button">
+          <span class="nav-icon" data-nav-icon="reports"></span>
+          <span>Reports &amp; Alerts</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <span class="nav-icon" data-nav-icon="settings"></span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="faculty-card">
+          <div id="faculty-avatar" class="faculty-avatar">F</div>
+          <div class="faculty-meta">
+            <div id="faculty-name" class="faculty-name">Faculty</div>
+            <div id="faculty-dept" class="faculty-dept">Department</div>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="app-theme-toggle" class="theme-toggle-btn compact" type="button" aria-label="Toggle color theme">
+            <span class="theme-icon-sun" aria-hidden="true"></span>
+            <span class="theme-icon-moon" aria-hidden="true"></span>
+            <span class="theme-label">Dark Mode</span>
+          </button>
+          <button id="logout-btn" class="btn btn-soft-danger" type="button">
+            Logout
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <div class="header-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Faculty Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Real-time academic attendance overview</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-date-pill" id="header-today-pill"></div>
+          <button id="quick-mark-btn" class="btn btn-primary" type="button">
+            + Mark Attendance
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- =====================================================
+             VIEW 1: DASHBOARD (REDESIGNED)
+             ===================================================== -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- KPI Row -->
+          <div class="kpi-grid">
+            <article class="kpi-card card-surface kpi-pink">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Students</span>
+                <span class="kpi-icon-badge" data-nav-icon="students"></span>
+              </div>
+              <div id="kpi-total-students" class="kpi-value">0</div>
+              <div class="kpi-foot">Enrolled across departments</div>
+            </article>
+
+            <article class="kpi-card card-surface kpi-violet">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Subjects</span>
+                <span class="kpi-icon-badge" data-nav-icon="subjects"></span>
+              </div>
+              <div id="kpi-total-subjects" class="kpi-value">0</div>
+              <div class="kpi-foot">Active courses monitored</div>
+            </article>
+
+            <article class="kpi-card card-surface kpi-lavender">
+              <div class="kpi-top">
+                <span class="kpi-label">Today's Attendance</span>
+                <span class="kpi-icon-badge" data-nav-icon="attendance"></span>
+              </div>
+              <div id="kpi-today-pct" class="kpi-value">0%</div>
+              <div id="kpi-today-detail" class="kpi-foot">0 marked today</div>
+            </article>
+
+            <article class="kpi-card card-surface kpi-alert">
+              <div class="kpi-top">
+                <span class="kpi-label">Average Attendance</span>
+                <span class="kpi-icon-badge" data-nav-icon="reports"></span>
+              </div>
+              <div id="kpi-avg-pct" class="kpi-value">0%</div>
+              <div id="kpi-avg-detail" class="kpi-foot">Overall attendance average</div>
+            </article>
+          </div>
+
+          <!-- Primary Analytics Row: Subject Chart + Low Attendance Alerts -->
+          <div class="dashboard-main-grid">
+            <article class="card-surface panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Subject-Wise Attendance Chart</h2>
+                  <p>Live percentage comparison across created subjects</p>
+                </div>
+                <span id="threshold-badge" class="pill-badge">Threshold: 75%</span>
+              </div>
+              <div id="subject-bar-chart" class="chart-box"></div>
+            </article>
+
+            <article class="card-surface panel">
+              <div class="panel-header">
+                <div>
+                  <h2 id="dash-low-title">Students Below 75%</h2>
+                  <p>Alerts updated automatically from PostgreSQL</p>
+                </div>
+                <div class="panel-header-actions">
+                  <span id="low-count-pill" class="status-pill status-danger">0 Alerts</span>
+                  <button id="jump-low-attendance-btn" class="link-btn" type="button">Full report &rarr;</button>
+                </div>
+              </div>
+              <div id="dashboard-low-list" class="table-wrap compact-table-wrap"></div>
+            </article>
+          </div>
+
+          <!-- Recent Attendance Records Row -->
+          <article class="card-surface panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent Attendance Records</h2>
+                <p>Latest sessions stored permanently in PostgreSQL</p>
+              </div>
+            </div>
+            <div id="dashboard-recent-list" class="table-wrap compact-table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             VIEW 2: STUDENTS MANAGEMENT
+             ===================================================== -->
+        <section id="view-students" class="view-section hidden">
+          <div class="toolbar card-surface">
+            <div class="toolbar-filters">
+              <div class="search-input-wrap">
+                <input id="student-search-input" type="search" placeholder="Search by name, roll number, or department..." />
+              </div>
+              <select id="student-dept-filter" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+              </select>
+              <select id="student-year-filter" aria-label="Filter by year">
+                <option value="all">All Years</option>
+                <option value="1">Year 1</option>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+                <option value="4">Year 4</option>
+              </select>
+              <select id="student-semester-filter" aria-label="Filter by semester">
+                <option value="all">All Semesters</option>
+                <option value="1">Sem 1</option>
+                <option value="2">Sem 2</option>
+                <option value="3">Sem 3</option>
+                <option value="4">Sem 4</option>
+                <option value="5">Sem 5</option>
+                <option value="6">Sem 6</option>
+                <option value="7">Sem 7</option>
+                <option value="8">Sem 8</option>
+              </select>
+              <select id="student-status-filter" aria-label="Filter by attendance standing">
+                <option value="">All Standings</option>
+                <option value="below75">Below Threshold</option>
+                <option value="healthy">Healthy</option>
+                <option value="norecords">No Records Yet</option>
+              </select>
+            </div>
+            <button id="add-student-btn" class="btn btn-primary" type="button">+ Add Student</button>
+          </div>
+
+          <article class="card-surface panel">
+            <div class="panel-header">
+              <div>
+                <h2>Student Directory &amp; Live Attendance</h2>
+                <p id="students-count-caption">Showing 0 students</p>
+              </div>
+            </div>
+            <div id="students-table-container" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: SUBJECTS MANAGEMENT
+             ===================================================== -->
+        <section id="view-subjects" class="view-section hidden">
+          <div class="toolbar card-surface">
+            <div class="toolbar-info">
+              <h2>Academic Subjects</h2>
+              <p>Create, edit, or remove subjects and launch daily attendance.</p>
+            </div>
+            <button id="add-subject-btn" class="btn btn-primary" type="button">+ Add Subject</button>
+          </div>
+
+          <div id="subjects-grid" class="subjects-grid"></div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 4: MARK DAILY ATTENDANCE
+             ===================================================== -->
+        <section id="view-attendance" class="view-section hidden">
+          <div class="card-surface panel attendance-controls-card">
+            <div class="attendance-controls-grid">
+              <div class="form-group">
+                <label for="att-subject-select">Subject</label>
+                <select id="att-subject-select">
+                  <option value="">Select a subject...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="att-date-input">Attendance Date</label>
+                <input id="att-date-input" type="date" />
+              </div>
+              <div class="form-group">
+                <label for="att-dept-filter">Department</label>
+                <select id="att-dept-filter">
+                  <option value="all">All Departments</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="att-semester-filter">Semester</label>
+                <select id="att-semester-filter">
+                  <option value="all">All Semesters</option>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="attendance-action-bar">
+              <div class="search-input-wrap compact">
+                <input id="att-search-input" type="search" placeholder="Quick search student..." />
+              </div>
+              <div class="bulk-buttons">
+                <button id="att-show-all-btn" class="btn btn-soft" type="button">Show All Classes</button>
+                <button id="mark-all-present-btn" class="btn btn-soft" type="button">Mark All Present</button>
+                <button id="mark-all-absent-btn" class="btn btn-soft" type="button">Mark All Absent</button>
+              </div>
+            </div>
+          </div>
+
+          <article class="card-surface panel">
+            <div class="panel-header attendance-sheet-header">
+              <div>
+                <h2 id="att-sheet-title">Daily Attendance Roll</h2>
+                <p id="att-sheet-subtitle">Select a subject and date to load the roll sheet.</p>
+              </div>
+              <div class="attendance-live-counters">
+                <span id="att-present-counter" class="status-pill status-success">Present: 0</span>
+                <span id="att-absent-counter" class="status-pill status-danger">Absent: 0</span>
+                <button id="save-attendance-btn" class="btn btn-primary" type="button" disabled>
+                  Save Attendance
+                </button>
+              </div>
+            </div>
+
+            <div id="attendance-sheet-container" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- =====================================================
+             VIEW 5: REPORTS & BELOW 75% ALERTS
+             ===================================================== -->
+        <section id="view-reports" class="view-section hidden">
+          <div class="report-tabs-bar card-surface">
+            <div class="report-tabs" role="tablist">
+              <button class="report-tab active" data-report-tab="subject" type="button">Subject-Wise Report</button>
+              <button class="report-tab" data-report-tab="student" type="button">Student-Wise Report</button>
+              <button id="low75-tab-btn" class="report-tab" data-report-tab="low75" type="button">Below 75% Report</button>
+            </div>
+            <div class="report-export-actions">
+              <button id="export-csv-btn" class="btn btn-soft" type="button">Export CSV</button>
+              <button id="print-report-btn" class="btn btn-soft" type="button">Print Report</button>
+            </div>
+          </div>
+
+          <!-- Subject-wise Report Panel -->
+          <div id="report-panel-subject" class="report-panel">
+            <div class="card-surface toolbar">
+              <div class="toolbar-filters">
+                <select id="report-subject-select" aria-label="Select subject for report">
+                  <option value="">Select Subject...</option>
+                </select>
+                <input id="report-subject-start" type="date" aria-label="Start date" />
+                <input id="report-subject-end" type="date" aria-label="End date" />
+                <button id="run-subject-report-btn" class="btn btn-primary" type="button">Generate Report</button>
+              </div>
+            </div>
+            <div id="subject-report-output" class="card-surface panel"></div>
+          </div>
+
+          <!-- Student-wise Report Panel -->
+          <div id="report-panel-student" class="report-panel hidden">
+            <div class="card-surface toolbar">
+              <div class="toolbar-filters">
+                <select id="report-student-select" aria-label="Select student for report">
+                  <option value="">Select Student...</option>
+                </select>
+                <input id="report-student-start" type="date" aria-label="Start date" />
+                <input id="report-student-end" type="date" aria-label="End date" />
+                <button id="run-student-report-btn" class="btn btn-primary" type="button">Generate Report</button>
+              </div>
+            </div>
+            <div id="student-report-output" class="card-surface panel"></div>
+          </div>
+
+          <!-- Below 75% Report Panel -->
+          <div id="report-panel-low75" class="report-panel hidden">
+            <div class="card-surface toolbar">
+              <div class="toolbar-filters">
+                <select id="low75-dept-filter" aria-label="Department filter">
+                  <option value="all">All Departments</option>
+                </select>
+                <select id="low75-year-filter" aria-label="Year filter">
+                  <option value="all">All Years</option>
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                  <option value="3">Year 3</option>
+                  <option value="4">Year 4</option>
+                </select>
+                <select id="low75-semester-filter" aria-label="Semester filter">
+                  <option value="all">All Semesters</option>
+                  <option value="1">Sem 1</option>
+                  <option value="2">Sem 2</option>
+                  <option value="3">Sem 3</option>
+                  <option value="4">Sem 4</option>
+                  <option value="5">Sem 5</option>
+                  <option value="6">Sem 6</option>
+                  <option value="7">Sem 7</option>
+                  <option value="8">Sem 8</option>
+                </select>
+                <button id="refresh-low75-btn" class="btn btn-primary" type="button">Refresh Alert List</button>
+              </div>
+            </div>
+            <div id="low75-report-output" class="card-surface panel"></div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 6: SETTINGS (POSTGRESQL PERSISTED)
+             ===================================================== -->
+        <section id="view-settings" class="view-section hidden">
+          <div class="settings-grid">
+            <!-- Profile Settings -->
+            <article class="card-surface panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Profile Settings</h2>
+                  <p>Update your faculty name, email, and primary department</p>
+                </div>
+              </div>
+              <form id="settings-profile-form" novalidate>
+                <div class="form-group">
+                  <label for="settings-prof-name">Full Name</label>
+                  <input id="settings-prof-name" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="settings-prof-email">Email Address</label>
+                  <input id="settings-prof-email" type="email" required />
+                </div>
+                <div class="form-group">
+                  <label for="settings-prof-dept">Department</label>
+                  <input id="settings-prof-dept" type="text" required />
+                </div>
+                <div id="settings-profile-error" class="form-error hidden"></div>
+                <button class="btn btn-primary" type="submit">Save Profile</button>
+              </form>
+            </article>
+
+            <!-- Change Password -->
+            <article class="card-surface panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Change Password</h2>
+                  <p>Update your login password stored securely in PostgreSQL</p>
+                </div>
+              </div>
+              <form id="settings-password-form" novalidate>
+                <div class="form-group">
+                  <label for="settings-cur-password">Current Password</label>
+                  <input id="settings-cur-password" type="password" required />
+                </div>
+                <div class="form-group">
+                  <label for="settings-new-password">New Password (min 6 characters)</label>
+                  <input id="settings-new-password" type="password" minlength="6" required />
+                </div>
+                <div class="form-group">
+                  <label for="settings-confirm-password">Confirm New Password</label>
+                  <input id="settings-confirm-password" type="password" minlength="6" required />
+                </div>
+                <div id="settings-password-error" class="form-error hidden"></div>
+                <button class="btn btn-primary" type="submit">Update Password</button>
+              </form>
+            </article>
+
+            <!-- Academic, Threshold & Theme Settings -->
+            <article class="card-surface panel settings-span-2">
+              <div class="panel-header">
+                <div>
+                  <h2>Academic, Appearance &amp; Notification Preferences</h2>
+                  <p>All preferences are persisted permanently in PostgreSQL</p>
+                </div>
+              </div>
+              <form id="settings-prefs-form" novalidate>
+                <div class="settings-prefs-grid">
+                  <div class="form-group">
+                    <label for="settings-theme-select">Theme Mode</label>
+                    <select id="settings-theme-select">
+                      <option value="dark">Dark Mode (Purple &amp; Pink)</option>
+                      <option value="light">Light Mode (Lavender &amp; Pink)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-threshold-input">Attendance Threshold (%)</label>
+                    <input id="settings-threshold-input" type="number" min="1" max="100" step="1" value="75" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-dept-input">Default Department</label>
+                    <input id="settings-dept-input" type="text" placeholder="Computer Science" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-semester-select">Default Semester</label>
+                    <select id="settings-semester-select">
+                      <option value="1">Semester 1</option>
+                      <option value="2">Semester 2</option>
+                      <option value="3">Semester 3</option>
+                      <option value="4">Semester 4</option>
+                      <option value="5">Semester 5</option>
+                      <option value="6">Semester 6</option>
+                      <option value="7">Semester 7</option>
+                      <option value="8">Semester 8</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="settings-acad-year-input">Academic Year</label>
+                    <input id="settings-acad-year-input" type="text" placeholder="2026-2027" required />
+                  </div>
+                </div>
+
+                <div class="settings-toggles">
+                  <label class="toggle-row">
+                    <input id="settings-notify-low" type="checkbox" />
+                    <span>Show low-attendance alert badges on dashboard</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input id="settings-notify-daily" type="checkbox" />
+                    <span>Show daily attendance save summary notifications</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input id="settings-notify-email" type="checkbox" />
+                    <span>Flag critical students for email follow-up reports</span>
+                  </label>
+                </div>
+
+                <div id="settings-prefs-error" class="form-error hidden"></div>
+                <button class="btn btn-primary" type="submit">Save Preferences</button>
+              </form>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALS
+       ========================================================= -->
+  <!-- Student Modal -->
+  <div id="student-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="modal-card card-surface">
+      <div class="modal-header">
+        <h3 id="student-modal-title">Add Student</h3>
+        <button class="icon-btn modal-close" data-close-modal="student-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="student-form" novalidate>
+        <input id="student-id-input" type="hidden" />
+        <div class="form-group">
+          <label for="student-name-input">Student Full Name</label>
+          <input id="student-name-input" type="text" placeholder="e.g., Aarav Patel" required />
+        </div>
+        <div class="form-group">
+          <label for="student-roll-input">Roll Number</label>
+          <input id="student-roll-input" type="text" placeholder="e.g., CS2026-014" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="student-dept-input">Department</label>
+            <input id="student-dept-input" type="text" placeholder="e.g., Computer Science" required />
+          </div>
+          <div class="form-group">
+            <label for="student-year-input">Year</label>
+            <select id="student-year-input" required>
+              <option value="1">Year 1</option>
+              <option value="2">Year 2</option>
+              <option value="3">Year 3</option>
+              <option value="4">Year 4</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="student-semester-input">Semester</label>
+          <select id="student-semester-input" required>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3">Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </div>
+        <div id="student-form-error" class="form-error hidden"></div>
+        <div class="modal-footer">
+          <button class="btn btn-soft" data-close-modal="student-modal" type="button">Cancel</button>
+          <button id="student-save-btn" class="btn btn-primary" type="submit">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subject Modal -->
+  <div id="subject-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+    <div class="modal-card card-surface">
+      <div class="modal-header">
+        <h3 id="subject-modal-title">Add Subject</h3>
+        <button class="icon-btn modal-close" data-close-modal="subject-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="subject-form" novalidate>
+        <input id="subject-id-input" type="hidden" />
+        <div class="form-group">
+          <label for="subject-name-input">Subject Name</label>
+          <input id="subject-name-input" type="text" placeholder="e.g., Database Management Systems" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="subject-code-input">Subject Code</label>
+            <input id="subject-code-input" type="text" placeholder="e.g., CS301" required />
+          </div>
+          <div class="form-group">
+            <label for="subject-dept-input">Department</label>
+            <input id="subject-dept-input" type="text" placeholder="e.g., Computer Science" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="subject-semester-input">Semester</label>
+            <select id="subject-semester-input" required>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="subject-year-input">Academic Year</label>
+            <input id="subject-year-input" type="text" placeholder="e.g., 2026-2027" required />
+          </div>
+        </div>
+        <div id="subject-form-error" class="form-error hidden"></div>
+        <div class="modal-footer">
+          <button class="btn btn-soft" data-close-modal="subject-modal" type="button">Cancel</button>
+          <button id="subject-save-btn" class="btn btn-primary" type="submit">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card card-surface modal-sm">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Confirm Action</h3>
+        <button class="icon-btn modal-close" data-close-modal="confirm-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="confirm-modal-message" class="confirm-text"></p>
+      <div class="modal-footer">
+        <button class="btn btn-soft" data-close-modal="confirm-modal" type="button">Cancel</button>
+        <button id="confirm-modal-action" class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
